@@ -1,350 +1,142 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>SunnyJayaRaju | Secure, Reliable Systems</title>
-  <meta name="description" content="SunnyJayaRaju (MaveRick) builds secure, reliable systems: APIs, automation and developer tooling. Open-source projects, Apigee X labs and engineering notes.">
-  <link rel="canonical" href="https://sunnyjayaraju.github.io/">
-  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect width='100' height='100' rx='22' fill='%230b0f17'/><text y='.78em' x='50%25' text-anchor='middle' font-size='68' font-weight='700' fill='%238b7bff' font-family='monospace'>S</text></svg>">
-  <meta name="theme-color" content="#0b0f17">
-
-  <meta property="og:type" content="website">
-  <meta property="og:url" content="https://sunnyjayaraju.github.io/">
-  <meta property="og:title" content="SunnyJayaRaju | Secure, Reliable Systems">
-  <meta property="og:description" content="APIs, automation and developer tooling. Open-source projects, Apigee X labs and engineering notes.">
-  <meta name="twitter:card" content="summary">
-
-  <script type="application/ld+json">
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Sunny JayaRaju | Software testing, tooling and reliability</title>
+<meta name="description" content="Sunny JayaRaju (MaveRick) builds developer tools, writes tests for them and documents what breaks. Currently focused on software testing, test automation and reliability.">
+<link rel="canonical" href="https://sunnyjayaraju.github.io/">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://sunnyjayaraju.github.io/">
+<meta property="og:title" content="Sunny JayaRaju | Software testing, tooling and reliability">
+<meta property="og:description" content="Sunny JayaRaju (MaveRick) builds developer tools, writes tests for them and documents what breaks. Currently focused on software testing, test automation and reliability.">
+<meta name="twitter:card" content="summary">
+<meta name="theme-color" content="#0d1117">
+<style>
+@font-face{font-family:'Fira Code';font-weight:600;src:url(data:font/woff;base64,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) format('woff')}
+:root{--bg:#0d1117;--fg:#e6edf3;--mu:#9aa4af;--line:#262d36;--ac:#e0a458;--link:#e6edf3;color-scheme:dark}
+:root[data-theme=light]{--bg:#fbfaf8;--fg:#1f2328;--mu:#59636e;--line:#dedbd4;--ac:#b45f06;--link:#1f2328;color-scheme:light}
+@media (prefers-color-scheme:light){:root:not([data-theme]){--bg:#fbfaf8;--fg:#1f2328;--mu:#59636e;--line:#dedbd4;--ac:#b45f06;--link:#1f2328;color-scheme:light}}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{background:var(--bg);color:var(--fg);font:17px/1.65 system-ui,-apple-system,"Segoe UI",sans-serif;-webkit-font-smoothing:antialiased}
+.mono{font-family:'Fira Code',ui-monospace,"SF Mono",Menlo,Consolas,monospace}
+a{color:var(--link);text-decoration:underline;text-decoration-color:var(--line);text-underline-offset:4px;text-decoration-thickness:1px}
+a:hover{text-decoration-color:var(--ac)}
+:focus-visible{outline:2px solid var(--ac);outline-offset:3px}
+.skip{position:absolute;left:-999px}.skip:focus{left:16px;top:12px;background:var(--bg);padding:6px 10px;z-index:9}
+.wrap{width:min(680px,100% - 40px);margin-inline:auto}
+header.top{display:flex;justify-content:space-between;align-items:center;padding:26px 0}
+nav{display:flex;gap:22px;align-items:center;font-size:.92rem}
+nav a{color:var(--mu);text-decoration:none}nav a:hover{color:var(--fg)}
+.toggle{font:inherit;font-size:.85rem;cursor:pointer;color:var(--mu);background:none;border:1px solid var(--line);border-radius:6px;padding:4px 10px}
+.toggle:hover{color:var(--fg);border-color:var(--ac)}
+.brand{white-space:nowrap;font-weight:600;color:var(--fg);text-decoration:none}
+.hero{padding:72px 0 40px}
+h1{font-family:'Fira Code',ui-monospace,Menlo,Consolas,monospace;font-weight:600;font-size:clamp(1.9rem,8.4vw,3.3rem);letter-spacing:-.01em;line-height:1.1}
+.alias{font-family:'Fira Code',ui-monospace,Menlo,Consolas,monospace;font-weight:600;font-size:clamp(.95rem,3.8vw,1.15rem);color:var(--mu);margin-top:14px;display:flex;align-items:center}
+.alias .p{margin-right:1ch}
+.alias .t{white-space:nowrap;animation:type 1.3s steps(24) .5s both}
+.alias .c{color:var(--ac);margin-left:1px;opacity:0;animation:blink 1.06s steps(1) 1.8s infinite}
+@keyframes type{from{clip-path:inset(0 100% 0 0)}to{clip-path:inset(0 0 0 0)}}
+@keyframes blink{0%,49.9%{opacity:1}50%,100%{opacity:0}}
+@media (prefers-reduced-motion:reduce){.alias .t{animation:none}.alias .c{animation:none;opacity:1}}
+.lede{margin-top:32px;font-size:1.2rem;line-height:1.55;max-width:34em}
+.links{margin-top:22px;display:flex;flex-wrap:wrap;gap:6px 22px;font-size:.95rem}
+section{padding:40px 0;border-top:1px solid var(--line)}
+h2{font-family:'Fira Code',ui-monospace,Menlo,Consolas,monospace;font-size:.82rem;font-weight:600;letter-spacing:.06em;text-transform:uppercase;color:var(--mu);margin-bottom:22px}
+h2::before{content:"> ";color:var(--ac)}
+.note{color:var(--mu);margin-bottom:22px;max-width:34em}
+.item{padding:14px 0;border-bottom:1px solid var(--line)}
+.item:last-child{border-bottom:0}
+.item h3{font-size:1.02rem;font-weight:600}
+.item p{color:var(--mu);font-size:.97rem;margin-top:2px}
+dl.t{display:grid;grid-template-columns:11em 1fr;gap:8px 18px;font-size:.97rem}
+dl.t dt{color:var(--mu)}
+@media (max-width:560px){nav a.sm{display:none}dl.t{grid-template-columns:1fr;gap:0}dl.t dt{margin-top:10px}.hero{padding-top:36px}}
+footer{border-top:1px solid var(--line);padding:30px 0 56px;color:var(--mu);font-size:.85rem}
+</style>
+<script type="application/ld+json">
   {
     "@context": "https://schema.org",
     "@type": "Person",
-    "name": "SunnyJayaRaju",
+    "name": "Sunny JayaRaju",
     "alternateName": "MaveRick",
-    "jobTitle": "API Engineer",
     "url": "https://sunnyjayaraju.github.io/",
-    "address": { "@type": "PostalAddress", "addressCountry": "IN" },
     "sameAs": [
       "https://github.com/SunnyJayaRaju",
       "https://www.linkedin.com/in/SunnyJayaRajuKummu"
     ]
   }
   </script>
-
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;800&family=JetBrains+Mono:wght@400;700&display=swap" rel="stylesheet">
-
-  <style>
-    :root {
-      --bg: #0b0f17;
-      --bg-soft: #111826;
-      --card: #121a2a;
-      --border: #243049;
-      --text: #e8eef7;
-      --muted: #a3b0c4;
-      --link: #8fc7ff;
-      --accent: #8b7bff;
-      --accent-2: #2dd4ff;
-      --glow: rgba(139, 123, 255, 0.28);
-      --ring: #8fc7ff;
-      color-scheme: dark;
-    }
-    :root[data-theme="light"] {
-      --bg: #f6f7fb;
-      --bg-soft: #eceef6;
-      --card: #ffffff;
-      --border: #d6dbea;
-      --text: #0e1624;
-      --muted: #475268;
-      --link: #2447c8;
-      --accent: #5b3df5;
-      --accent-2: #0a6f9a;
-      --glow: rgba(91, 61, 245, 0.16);
-      --ring: #2447c8;
-      color-scheme: light;
-    }
-    @media (prefers-color-scheme: light) {
-      :root:not([data-theme]) {
-        --bg: #f6f7fb; --bg-soft: #eceef6; --card: #ffffff; --border: #d6dbea;
-        --text: #0e1624; --muted: #475268; --link: #2447c8; --accent: #5b3df5;
-        --accent-2: #0a6f9a; --glow: rgba(91, 61, 245, 0.16); --ring: #2447c8;
-        color-scheme: light;
-      }
-    }
-
-    * { box-sizing: border-box; margin: 0; padding: 0; }
-    html { scroll-behavior: smooth; }
-    body {
-      font-family: 'Inter', system-ui, -apple-system, 'Segoe UI', sans-serif;
-      background: var(--bg);
-      color: var(--text);
-      line-height: 1.65;
-      -webkit-font-smoothing: antialiased;
-      background-image:
-        radial-gradient(900px 420px at 50% -120px, var(--glow), transparent 70%),
-        radial-gradient(circle, var(--border) 1px, transparent 1px);
-      background-size: auto, 28px 28px;
-      background-repeat: no-repeat, repeat;
-    }
-    a { color: var(--link); text-decoration: none; }
-    a:hover { text-decoration: underline; text-underline-offset: 3px; }
-    :focus-visible { outline: 2px solid var(--ring); outline-offset: 3px; border-radius: 6px; }
-    .wrap { width: min(1040px, 100% - 32px); margin-inline: auto; }
-    .mono { font-family: 'JetBrains Mono', ui-monospace, 'SF Mono', Menlo, monospace; }
-
-    header.top { display: flex; justify-content: space-between; align-items: center; padding: 22px 0; }
-    .brand { font-weight: 800; letter-spacing: -0.02em; color: var(--text); }
-    .brand span { color: var(--accent); }
-    nav { display: flex; gap: 22px; align-items: center; font-size: 0.95rem; }
-    nav a { color: var(--muted); }
-    nav a:hover { color: var(--text); text-decoration: none; }
-    .toggle {
-      font: inherit; cursor: pointer; color: var(--text); background: var(--card);
-      border: 1px solid var(--border); border-radius: 999px; padding: 6px 14px; font-size: 0.85rem;
-    }
-    .toggle:hover { border-color: var(--accent); }
-
-    .hero { padding: 72px 0 56px; text-align: center; }
-    .avatar {
-      width: 112px; height: 112px; border-radius: 50%; margin: 0 auto 28px; position: relative;
-      display: grid; place-items: center; font-size: 2.6rem; font-weight: 800; color: #fff;
-      background: linear-gradient(135deg, var(--accent), var(--accent-2));
-      box-shadow: 0 0 0 4px var(--bg), 0 0 0 6px var(--accent), 0 18px 50px var(--glow);
-    }
-    .avatar img { position: absolute; inset: 0; width: 100%; height: 100%; border-radius: 50%; object-fit: cover; }
-    .kicker { color: var(--muted); font-size: 0.9rem; letter-spacing: 0.14em; text-transform: uppercase; }
-    h1 {
-      font-size: clamp(2.6rem, 8vw, 5rem); font-weight: 800; letter-spacing: -0.04em; line-height: 1.05;
-      margin: 10px 0 18px;
-      background: linear-gradient(120deg, var(--text) 30%, var(--accent) 70%, var(--accent-2));
-      -webkit-background-clip: text; background-clip: text; color: transparent;
-    }
-    .lede { font-size: clamp(1.1rem, 2.6vw, 1.45rem); color: var(--text); max-width: 34ch; margin: 0 auto 14px; font-weight: 500; }
-    .sub { color: var(--muted); max-width: 58ch; margin: 0 auto 30px; }
-    .actions { display: flex; flex-wrap: wrap; gap: 12px; justify-content: center; }
-    .btn {
-      display: inline-flex; align-items: center; gap: 8px; padding: 12px 22px; border-radius: 12px;
-      font-weight: 600; border: 1px solid var(--border); color: var(--text); background: var(--card);
-    }
-    .btn:hover { text-decoration: none; border-color: var(--accent); transform: translateY(-1px); }
-    .btn.primary { background: linear-gradient(120deg, var(--accent), var(--accent-2)); color: #07101c; border: 0; }
-    :root[data-theme="light"] .btn.primary { color: #ffffff; }
-    .btn svg, .icon svg { width: 18px; height: 18px; fill: currentColor; }
-
-    .chips { display: flex; flex-wrap: wrap; gap: 10px; justify-content: center; margin-top: 34px; }
-    .chip {
-      font-size: 0.85rem; padding: 6px 14px; border-radius: 999px; color: var(--muted);
-      border: 1px solid var(--border); background: var(--bg-soft);
-    }
-
-    section { padding: 52px 0; }
-    h2 { font-size: clamp(1.6rem, 4vw, 2.2rem); letter-spacing: -0.03em; margin-bottom: 8px; }
-    .section-note { color: var(--muted); margin-bottom: 28px; max-width: 60ch; }
-
-    .grid { display: grid; gap: 18px; grid-template-columns: repeat(6, 1fr); }
-    .card {
-      grid-column: span 2; background: var(--card); border: 1px solid var(--border); border-radius: 16px;
-      padding: 24px; display: flex; flex-direction: column; gap: 10px;
-      transition: transform .18s ease, border-color .18s ease;
-    }
-    .card:hover { transform: translateY(-3px); border-color: var(--accent); }
-    .card.wide { grid-column: span 3; }
-    .card h3 { font-size: 1.12rem; letter-spacing: -0.01em; }
-    .card h3 a { color: var(--text); }
-    .card p { color: var(--muted); font-size: 0.96rem; flex: 1; }
-    .tag { font-size: 0.75rem; letter-spacing: 0.1em; text-transform: uppercase; color: var(--accent-2); }
-    .more { font-size: 0.9rem; font-weight: 600; }
-
-    .areas { display: grid; gap: 18px; grid-template-columns: repeat(2, 1fr); }
-    .area { border-left: 3px solid var(--accent); padding: 4px 0 4px 18px; }
-    .area h3 { font-size: 1.05rem; margin-bottom: 4px; }
-    .area p { color: var(--muted); font-size: 0.96rem; }
-    .soon { color: var(--accent-2); font-size: 0.8rem; margin-left: 8px; font-weight: 600; }
-
-    .contact { text-align: center; }
-    .contact .actions { margin-top: 20px; }
-    .contact .section-note { margin-inline: auto; }
-    footer { text-align: center; color: var(--muted); font-size: 0.85rem; padding: 36px 0 56px; border-top: 1px solid var(--border); }
-
-    #toast {
-      position: fixed; left: 50%; bottom: 28px; transform: translateX(-50%) translateY(20px); opacity: 0;
-      background: var(--card); color: var(--text); border: 1px solid var(--accent); padding: 10px 18px;
-      border-radius: 10px; font-size: 0.9rem; pointer-events: none; transition: all .25s ease;
-    }
-    #toast.show { opacity: 1; transform: translateX(-50%) translateY(0); }
-
-    @media (max-width: 820px) {
-      .grid { grid-template-columns: 1fr; }
-      .card, .card.wide { grid-column: auto; }
-      .areas { grid-template-columns: 1fr; }
-      nav a.hide-sm { display: none; }
-      .hero { padding-top: 40px; }
-    }
-    @media (prefers-reduced-motion: reduce) {
-      * { transition: none !important; scroll-behavior: auto !important; }
-    }
-  </style>
 </head>
-
 <body>
-  <div class="wrap">
-    <header class="top">
-      <a class="brand" href="#top">Sunny<span>JayaRaju</span></a>
-      <nav aria-label="Main">
-        <a class="hide-sm" href="#work">Work</a>
-        <a class="hide-sm" href="#focus">Focus</a>
-        <a href="#contact">Contact</a>
-        <button class="toggle" id="theme" type="button" aria-label="Switch between dark and light theme">Theme</button>
-      </nav>
-    </header>
+<a class="skip" href="#main">Skip to content</a>
+<div class="wrap">
+<header class="top">
+ <a class="brand" href="#top">Sunny JayaRaju</a>
+ <nav aria-label="Main"><a class="sm" href="#work">Work</a><a class="sm" href="#notes">Notes</a><a href="#contact">Contact</a><button class="toggle" id="theme" type="button" aria-label="Switch between dark and light theme">Theme</button></nav>
+</header>
+<main id="main">
+ <div class="hero" id="top">
+  <h1>Sunny JayaRaju</h1>
+  <p class="alias" aria-label="also known as MaveRick"><span class="p" aria-hidden="true">&gt;</span><span class="t" aria-hidden="true">also known as “MaveRick”</span><span class="c" aria-hidden="true">|</span></p>
+  <p class="lede">I build small developer tools, test them properly and write down what breaks. Right now I am focused on software testing, test automation and reliability.</p>
+  <p class="links"><a href="https://github.com/SunnyJayaRaju">GitHub</a><a href="https://www.linkedin.com/in/SunnyJayaRajuKummu">LinkedIn</a><a href="mailto:SunnyJayaRajuKummu@gmail.com">Email</a></p>
+ </div>
 
-    <main id="top">
-      <div class="hero">
-        <div class="avatar" aria-hidden="false">
-          <span aria-hidden="true">S</span>
-          <img src="https://github.com/SunnyJayaRaju.png?size=224" width="112" height="112" alt="Profile picture of SunnyJayaRaju" onerror="this.remove()">
-        </div>
-        <p class="kicker mono">Also known as MaveRick</p>
-        <h1>SunnyJayaRaju</h1>
-        <p class="lede">I build secure, reliable systems: APIs, Automation &amp; Developer Tooling.</p>
-        <p class="sub">Open-source tools, hands-on API gateway labs and engineering notes, all built in public with tests, CI and security checks.</p>
-        <div class="actions">
-          <a class="btn primary" href="#work">See my work</a>
-          <a class="btn" href="https://github.com/SunnyJayaRaju">
-            <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27s1.36.09 2 .27c1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.01 8.01 0 0 0 16 8c0-4.42-3.58-8-8-8z"/></svg>
-            GitHub
-          </a>
-        </div>
-        <div class="chips" role="group" aria-label="Skills">
-          <span class="chip">Apigee X</span><span class="chip">OAuth 2.0</span><span class="chip">JWT</span>
-          <span class="chip">OpenAPI</span><span class="chip">CI/CD</span><span class="chip">Bash</span>
-          <span class="chip">Homebrew</span><span class="chip">Secret scanning</span>
-        </div>
-      </div>
+ <section aria-labelledby="focus">
+  <h2 id="focus">Current focus</h2>
+  <p class="note">Testing and reliability work, shown through the projects below rather than a list of tool names.</p>
+  <dl class="t">
+   <dt>Safeguards</dt><dd>ocprobe refuses to remove many models at once and waits for a second failure before treating one as gone.</dd>
+   <dt>Tests and checks</dt><dd>Bats test suites, with ShellCheck and shfmt in CI on every change in workstation-framework.</dd>
+   <dt>Investigation</dt><dd>Write-ups of problems I tracked down, in Curious-Explorer and on DEV.</dd>
+  </dl>
+ </section>
 
-      <section id="work">
-        <h2>Selected work</h2>
-        <p class="section-note">Everything here is open source, tested and documented. Newest tooling first.</p>
-        <div class="grid">
-          <article class="card wide">
-            <span class="tag mono">Developer tooling</span>
-            <h3><a href="https://github.com/SunnyJayaRaju/oc-model-manager">oc-model-manager</a></h3>
-            <p>Bash CLI that automates the full model-catalog lifecycle: diffing, probing, safety-gated apply and monitoring.</p>
-            <a class="more" href="https://github.com/SunnyJayaRaju/oc-model-manager">View repository →</a>
-          </article>
-          <article class="card wide">
-            <span class="tag mono">Developer tooling</span>
-            <h3><a href="https://github.com/SunnyJayaRaju/workstation-framework">workstation-framework</a></h3>
-            <p>A structured toolkit for building and maintaining a reproducible macOS development environment.</p>
-            <a class="more" href="https://github.com/SunnyJayaRaju/workstation-framework">View repository →</a>
-          </article>
-          <article class="card">
-            <span class="tag mono">Homebrew</span>
-            <h3><a href="https://github.com/SunnyJayaRaju/homebrew-ocprobe">homebrew-ocprobe</a></h3>
-            <p>Homebrew tap for ocprobe, the OpenCode Model Probe.</p>
-            <a class="more" href="https://github.com/SunnyJayaRaju/homebrew-ocprobe">View repository →</a>
-          </article>
-          <article class="card">
-            <span class="tag mono">API gateways</span>
-            <h3><a href="https://github.com/SunnyJayaRaju/Apigee-Lab">Apigee-Lab</a></h3>
-            <p>Apigee X labs: OAuth 2.0 flows, JWT auth, rate limiting, Shared Flows, API composition and CI/CD.</p>
-            <a class="more" href="https://github.com/SunnyJayaRaju/Apigee-Lab">Open the lab →</a>
-          </article>
-          <article class="card">
-            <span class="tag mono">Notes</span>
-            <h3><a href="https://github.com/SunnyJayaRaju/Curious-Explorer">Curious-Explorer</a></h3>
-            <p>Apigee and API engineering notes: OAuth2, JWT, reverse proxy concepts, debugging notes and reusable policies.</p>
-            <a class="more" href="https://github.com/SunnyJayaRaju/Curious-Explorer">Read the notes →</a>
-          </article>
-          <article class="card wide">
-            <span class="tag mono">Curated lists</span>
-            <h3><a href="https://github.com/SunnyJayaRaju/awesome-api">awesome-api</a></h3>
-            <p>Personal curated notes on REST API design, standards and tooling I have applied in real work.</p>
-            <a class="more" href="https://github.com/SunnyJayaRaju/awesome-api">View list →</a>
-          </article>
-          <article class="card wide">
-            <span class="tag mono">Curated lists</span>
-            <h3><a href="https://github.com/SunnyJayaRaju/Awesome-Api-Management-Tools">Awesome-Api-Management-Tools</a></h3>
-            <p>API management tools I have used and evaluated: Apigee, Kong, Spectral, Postman, apigeelint and more.</p>
-            <a class="more" href="https://github.com/SunnyJayaRaju/Awesome-Api-Management-Tools">View list →</a>
-          </article>
-        </div>
-      </section>
+ <section id="work" aria-labelledby="w">
+  <h2 id="w">Selected work</h2>
+  <div class="item"><h3><a href="https://github.com/SunnyJayaRaju/oc-model-manager">oc-model-manager</a></h3><p>The home of ocprobe, a command-line tool that checks which models in an OpenCode catalog still respond. Safeguards keep a temporary failure from removing a model that works.</p></div>
+  <div class="item"><h3><a href="https://github.com/SunnyJayaRaju/workstation-framework">workstation-framework</a></h3><p>My macOS development setup as modular Bash scripts, with automated tests, static checks and CI.</p></div>
+  <div class="item"><h3><a href="https://github.com/SunnyJayaRaju/homebrew-ocprobe">homebrew-ocprobe</a></h3><p>The Homebrew tap for ocprobe, with formula audit, install test and secret scan workflows.</p></div>
+  <div class="item"><h3><a href="https://github.com/SunnyJayaRaju/Apigee-Lab">Apigee-Lab</a></h3><p>Where it started. Apigee X experiments covering OAuth, a shared security flow and automated proxy linting.</p></div>
+ </section>
 
-      <section id="focus">
-        <h2>What I focus on</h2>
-        <p class="section-note">Where my work sits today, and where I am heading.</p>
-        <div class="areas">
-          <div class="area"><h3>APIs &amp; gateways</h3><p>Designing and securing API proxies: OAuth 2.0, JWT, traffic control and shared governance.</p></div>
-          <div class="area"><h3>Automation &amp; developer tooling</h3><p>Command-line tools, reproducible setups and release automation, with tests behind them.</p></div>
-          <div class="area"><h3>Security &amp; reliability</h3><p>Safe CI, secret scanning, pinned dependencies and checks that fail loudly instead of quietly.</p></div>
-          <div class="area"><h3>AI quality &amp; evaluation <span class="soon">Exploring</span></h3><p>Probing and comparing AI models in a repeatable, measurable way. New ideas get tried in the open, with free and open-source tools.</p></div>
-        </div>
-      </section>
+ <section id="notes" aria-labelledby="n">
+  <h2 id="n">Notes and writing</h2>
+  <div class="item"><h3><a href="https://github.com/SunnyJayaRaju/Curious-Explorer">Curious-Explorer</a></h3><p>Concepts I am learning and technical problems I have investigated and written up.</p></div>
+  <div class="item"><h3><a href="https://dev.to/sunnyjayaraju">Articles on DEV</a></h3><p>Write-ups on debugging, building ocprobe and the macOS workstation toolkit.</p></div>
+  <div class="item"><h3>Reference lists</h3><p><a href="https://github.com/SunnyJayaRaju/awesome-api">awesome-api</a> and <a href="https://github.com/SunnyJayaRaju/Awesome-Api-Management-Tools">Awesome-Api-Management-Tools</a>, personal notes on API design and tooling.</p></div>
+ </section>
 
-      <section id="contact" class="contact">
-        <h2>Let's talk</h2>
-        <p class="section-note">Open to interesting problems and conversations about APIs, automation and AI quality.</p>
-        <div class="actions">
-          <a class="btn primary" id="email-btn" href="mailto:SunnyJayaRajuKummu@gmail.com">
-            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 5h20v14H2V5zm2 2v.5l8 5.2 8-5.2V7H4zm16 10V10l-8 5.2L4 10v7h16z"/></svg>
-            Email me
-          </a>
-          <a class="btn" href="https://www.linkedin.com/in/SunnyJayaRajuKummu" target="_blank" rel="noopener">
-            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4.98 3.5a2.5 2.5 0 1 1 0 5 2.5 2.5 0 0 1 0-5zM3 9.75h4V21H3V9.75zM9.75 9.75h3.8v1.54h.05c.53-1 1.82-2.05 3.75-2.05 4 0 4.75 2.63 4.75 6.05V21h-4v-4.9c0-1.17-.02-2.67-1.63-2.67-1.63 0-1.88 1.27-1.88 2.58V21h-4V9.75z"/></svg>
-            LinkedIn
-          </a>
-        </div>
-      </section>
-    </main>
+ <section aria-labelledby="tt">
+  <h2 id="tt">Tools and technologies</h2>
+  <dl class="t">
+   <dt>Languages</dt><dd>Bash, Python, JavaScript, Ruby, HTML</dd>
+   <dt>Testing and checks</dt><dd>Bats, ShellCheck, shfmt, gitleaks, apigeelint</dd>
+   <dt>Build and delivery</dt><dd>GitHub Actions, Make, jq, Homebrew</dd>
+   <dt>Platforms and APIs</dt><dd>macOS, Google Cloud, OpenAPI, OAuth 2.0, Apigee X</dd>
+  </dl>
+ </section>
 
-    <footer>&copy; 2026 SunnyJayaRaju &middot; Built with plain HTML and CSS, hosted on GitHub Pages.</footer>
-  </div>
+ <section aria-labelledby="ex">
+  <h2 id="ex">Exploring</h2>
+  <p>Security, developer tooling and AI model evaluation.</p>
+ </section>
 
-  <div id="toast" role="status" aria-live="polite"></div>
-
-  <script>
-    (function () {
-      var root = document.documentElement;
-      var btn = document.getElementById('theme');
-      try {
-        var saved = localStorage.getItem('theme');
-        if (saved === 'light' || saved === 'dark') root.setAttribute('data-theme', saved);
-      } catch (e) {}
-      function current() {
-        var t = root.getAttribute('data-theme');
-        if (t) return t;
-        return window.matchMedia && window.matchMedia('(prefers-color-scheme: light)').matches ? 'light' : 'dark';
-      }
-      function label() { btn.textContent = current() === 'dark' ? 'Light mode' : 'Dark mode'; }
-      label();
-      btn.addEventListener('click', function () {
-        var next = current() === 'dark' ? 'light' : 'dark';
-        root.setAttribute('data-theme', next);
-        try { localStorage.setItem('theme', next); } catch (e) {}
-        var meta = document.querySelector('meta[name="theme-color"]');
-        if (meta) meta.setAttribute('content', next === 'dark' ? '#0b0f17' : '#f6f7fb');
-        label();
-      });
-
-      // mailto: silently does nothing when no mail app is set up, so also copy the address.
-      var EMAIL = 'SunnyJayaRajuKummu@gmail.com';
-      var email = document.getElementById('email-btn');
-      var toast = document.getElementById('toast');
-      var timer;
-      function show(msg) {
-        toast.textContent = msg;
-        toast.classList.add('show');
-        clearTimeout(timer);
-        timer = setTimeout(function () { toast.classList.remove('show'); }, 2500);
-      }
-      email.addEventListener('click', function () {
-        if (navigator.clipboard && navigator.clipboard.writeText) {
-          navigator.clipboard.writeText(EMAIL).then(function () { show('Email address copied'); }, function () {});
-        }
-      });
-    })();
-  </script>
-</body>
-</html>
+ <section id="contact" aria-labelledby="c">
+  <h2 id="c">Contact</h2>
+  <p class="links" style="margin:0"><a href="mailto:SunnyJayaRajuKummu@gmail.com">Email</a><a href="https://www.linkedin.com/in/SunnyJayaRajuKummu">LinkedIn</a><a href="https://github.com/SunnyJayaRaju">GitHub</a></p>
+ </section>
+</main>
+<footer>&copy; 2026 Sunny JayaRaju. Hosted on GitHub Pages.</footer>
+</div>
+<script>
+(function(){var r=document.documentElement,b=document.getElementById('theme');
+try{var s=localStorage.getItem('theme');if(s==='light'||s==='dark')r.setAttribute('data-theme',s)}catch(e){}
+function cur(){var t=r.getAttribute('data-theme');return t||(matchMedia('(prefers-color-scheme: light)').matches?'light':'dark')}
+function lab(){b.textContent=cur()==='dark'?'Light':'Dark'}lab();
+b.addEventListener('click',function(){var n=cur()==='dark'?'light':'dark';r.setAttribute('data-theme',n);try{localStorage.setItem('theme',n)}catch(e){}lab()})})();
+</script>
+</body></html>
